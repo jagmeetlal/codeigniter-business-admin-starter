@@ -1,43 +1,77 @@
 # CodeIgniter Business Admin Starter
 
-A practical admin-panel starter for small service businesses, built with **PHP, CodeIgniter 4 and MySQL**.
+A practical admin-panel starter for small service businesses, built with **PHP, CodeIgniter 4 and MySQL** (SQLite for zero-setup local development).
 
-> **Status: in development (v0).** This repository currently contains the project plan and roadmap. The first working release (v0.1) is being built in the open — follow the issues and releases to track progress. Nothing here is production-ready yet.
+> **Status: v0.1 in development.** The first slice works: database schema, demo admin seed, login/logout, and a protected dashboard. It is not production-ready yet — see the roadmap below.
 
 ## Why this exists
 
-Small businesses — immigration consultants, education agents, clinics, local services — keep rebuilding the same admin basics: login, staff roles, a dashboard, and a simple leads CRM. This starter aims to provide those basics cleanly, so a new project starts from working foundations instead of a blank folder.
+Small businesses — immigration consultants, education agents, clinics, local services — keep rebuilding the same admin basics: login, staff roles, a dashboard, and a simple leads CRM. This starter provides those basics cleanly, so a new project starts from working foundations instead of a blank folder.
 
-## Planned features (free core)
+## What works now (v0.1)
 
-- **Authentication** — login, registration, forgot password
-- **Roles & permissions** — admin, staff and customer roles
-- **Dashboard** — key stats at a glance
-- **Leads CRM** — add, assign, status, notes, search, export CSV
-- **User management** — create, edit, deactivate users
-- **Settings** — business profile and basic configuration
-- **Clean UI** — Bootstrap, mobile responsive
-- **MySQL schema + demo seed data** — working demo in minutes
+- **Users table** migration — name, unique email, password hash, role (`admin` / `staff` / `customer`), status (`active` / `inactive`), timestamps
+- **Demo admin seeder** — one demo account so you can sign in immediately after setup
+- **Login / logout** — session-based auth with `password_hash` / `password_verify`, session ID regeneration on login, CSRF protection on the form
+- **Protected dashboard** — redirects to `/login` when signed out; shows the signed-in user's name, email, role and status
+- **Bootstrap 5 UI** — clean, mobile-responsive login and dashboard pages
+
+Not built yet: registration, forgot password, roles/permissions enforcement, user management, leads CRM, settings. Those are roadmap items below, not hidden features.
 
 ## Tech stack
 
-- PHP 8.x
+- PHP 8.1+ (developed on PHP 8.3)
 - CodeIgniter 4
-- MySQL
+- MySQL for production, SQLite3 for local development
 - Bootstrap 5
 - HTML / CSS / JavaScript
 
+## Local setup
+
+Requirements: PHP 8.1+ with `intl`, `mbstring`, `curl`, `xml`, `zip`, `sqlite3` (and `mysql` for production), plus Composer.
+
+```bash
+# 1. Install dependencies
+composer install
+
+# 2. Create your environment file (defaults to SQLite, zero setup)
+cp .env.example .env
+
+# 3. Create the database tables
+php spark migrate
+
+# 4. Seed the demo admin account
+php spark db:seed DemoAdminSeeder
+
+# 5. Run the local server
+php spark serve
+```
+
+Then open http://localhost:8080 — you will be redirected to the login page.
+
+### Demo login
+
+| Email | Password |
+|---|---|
+| `admin@example.com` | `admin123` |
+
+> **Demo only.** Change this password or delete the demo account before any production use. Never deploy a site where this login still works.
+
+## Production (MySQL) notes
+
+1. Create a MySQL database (for example `business_admin`) and a database user for it.
+2. In your server's `.env` (never committed), comment out the SQLite block and set the MySQL block from `.env.example` with your real credentials. Set `CI_ENVIRONMENT = production` and your real `app.baseURL`.
+3. Run `php spark migrate` on the server.
+4. Do **not** run the demo seeder in production — or if you do for a first login, change the demo password immediately and remove the account afterwards.
+5. Point your web server document root at the `public/` folder, and make `writable/` writable by the web server user.
+
 ## Roadmap
 
-- [ ] v0.1 — project skeleton, database schema, authentication
+- [x] v0.1 — project skeleton, users schema, login/logout, protected dashboard, demo seed
 - [ ] v0.2 — roles & permissions, user management
-- [ ] v0.3 — dashboard and settings
+- [ ] v0.3 — dashboard stats and settings
 - [ ] v0.4 — leads CRM with search and CSV export
 - [ ] v1.0 — demo seed data, setup guide with screenshots, first release
-
-## Setup
-
-Setup instructions will be added with the v0.1 release. The goal is a 10-minute local setup with PHP, Composer and MySQL.
 
 ## Contributing
 
@@ -52,4 +86,4 @@ Issues and feedback are welcome, especially from developers building admin panel
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Built on the [CodeIgniter 4 Application Starter](https://github.com/codeigniter4/appstarter).

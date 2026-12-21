@@ -1,27 +1,117 @@
-# Dependencies
-/vendor/
+#-------------------------
+# Operating Specific Junk Files
+#-------------------------
 
-# Environment and secrets
+# OS X
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# OS X Thumbnails
+._*
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+# Linux
+*~
+
+# KDE directory preferences
+.directory
+
+# Linux trash folder which might appear on any partition or disk
+.Trash-*
+
+#-------------------------
+# Environment Files
+#-------------------------
+# These should never be under version control,
+# as it poses a security risk.
 .env
-.env.*
-!.env.example
 
-# CodeIgniter writable directories
+#-------------------------
+# Local Configuration
+#-------------------------
+# phpenv local config
+.php-version
+
+/phpunit.xml
+
+#-------------------------
+# Temporary Files
+#-------------------------
 /writable/cache/*
-/writable/logs/*
-/writable/session/*
-/writable/uploads/*
 !/writable/cache/index.html
+
+/writable/logs/*
 !/writable/logs/index.html
+
+/writable/session/*
 !/writable/session/index.html
+
+/writable/uploads/*
 !/writable/uploads/index.html
 
-# IDE and OS files
-.idea/
-.vscode/
-.DS_Store
-Thumbs.db
+/writable/debugbar/*
+!/writable/debugbar/index.html
 
-# Local test and coverage output
+php_errors.log
+
+#-------------------------
+# Build Output
+#-------------------------
+# Test coverage
 /build/
-.phpunit.result.cache
+
+# phpDocumentor
+/api/
+
+#-------------------------
+# Composer
+#-------------------------
+vendor/
+
+#-------------------------
+# IDE / Development Files
+#-------------------------
+
+# Jetbrains editors (PHPStorm, etc)
+.idea/
+*.iml
+
+# NetBeans
+/nbproject/
+/nbbuild/
+/nbdist/
+/nbactions.xml
+/nb-configuration.xml
+/.nb-gradle/
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+.phpintel
+
+# Visual Studio Code
+.vscode/
+
+# Local SQLite database
+/writable/*.sqlite
+/writable/*.db
