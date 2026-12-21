@@ -4,6 +4,10 @@ A practical admin-panel starter for small service businesses, built with **PHP, 
 
 > **Status: v0.1 in development.** The first slice works: database schema, demo admin seed, login/logout, and a protected dashboard. It is not production-ready yet — see the roadmap below.
 
+![Login screen](docs/login.png)
+
+![Dashboard screen](docs/dashboard.png)
+
 ## Why this exists
 
 Small businesses — immigration consultants, education agents, clinics, local services — keep rebuilding the same admin basics: login, staff roles, a dashboard, and a simple leads CRM. This starter provides those basics cleanly, so a new project starts from working foundations instead of a blank folder.
