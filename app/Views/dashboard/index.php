@@ -37,6 +37,56 @@
             <?php endforeach; ?>
         </div>
 
+        <?php if ($leadStats !== null) : ?>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <h2 class="h5 mb-0">Leads</h2>
+                <a href="<?= site_url('leads') ?>" class="btn btn-outline-primary btn-sm">Open leads CRM</a>
+            </div>
+            <div class="row g-3 mb-4">
+                <?php
+                $leadCards = [
+                    ['label' => 'Total leads', 'value' => $leadStats['total']],
+                    ['label' => 'New leads', 'value' => $leadStats['new']],
+                    ['label' => 'Won leads', 'value' => $leadStats['won']],
+                ];
+                ?>
+                <?php foreach ($leadCards as $card) : ?>
+                    <div class="col-6 col-md-3">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase"><?= esc($card['label']) ?></div>
+                                <div class="fs-3 fw-semibold"><?= esc((string) $card['value']) ?></div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+                <div class="col-6 col-md-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <div class="text-muted small text-uppercase mb-2">Leads by status</div>
+                            <?php
+                            $leadStatusBadges = [
+                                'new'       => 'text-bg-primary',
+                                'contacted' => 'text-bg-info',
+                                'qualified' => 'text-bg-warning',
+                                'won'       => 'text-bg-success',
+                                'lost'      => 'text-bg-secondary',
+                            ];
+                            ?>
+                            <?php foreach ($leadStats['by_status'] as $leadStatus => $leadCount) : ?>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="badge <?= esc($leadStatusBadges[$leadStatus] ?? 'text-bg-secondary') ?>">
+                                        <?= esc($leadStatus) ?>
+                                    </span>
+                                    <span class="fw-semibold"><?= esc((string) $leadCount) ?></span>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
+
         <div class="card shadow-sm border-0">
             <div class="card-header bg-white fw-semibold">Recent users</div>
             <div class="table-responsive">

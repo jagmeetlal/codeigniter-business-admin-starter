@@ -19,6 +19,20 @@ $routes->post('reset-password/(:segment)', 'Auth::updatePassword/$1');
 // Signed-in area (any active role)
 $routes->get('dashboard', 'Dashboard::index', ['filter' => 'auth']);
 
+// Leads CRM (admin + staff only; customers get 403)
+$routes->group('leads', ['filter' => ['auth', 'staff']], static function ($routes) {
+    $routes->get('/', 'Leads::index');
+    $routes->get('new', 'Leads::new');
+    $routes->post('/', 'Leads::create');
+    $routes->get('export', 'Leads::export');
+    $routes->get('(:num)', 'Leads::show/$1');
+    $routes->get('(:num)/edit', 'Leads::edit/$1');
+    $routes->post('(:num)/edit', 'Leads::update/$1');
+    $routes->post('(:num)/status', 'Leads::updateStatus/$1');
+    $routes->post('(:num)/notes', 'Leads::addNote/$1');
+    $routes->post('(:num)/delete', 'Leads::delete/$1');
+});
+
 // Admin-only area
 $routes->group('admin', ['filter' => ['auth', 'admin'], 'namespace' => 'App\Controllers\Admin'], static function ($routes) {
     $routes->get('users', 'Users::index');

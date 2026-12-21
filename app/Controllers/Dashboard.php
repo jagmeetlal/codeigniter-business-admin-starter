@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\LeadModel;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\RedirectResponse;
 
@@ -11,9 +12,9 @@ class Dashboard extends BaseController
      * Protected dashboard. The auth route filter requires an
      * active signed-in user before this runs.
      *
-     * Admins and staff see real user stats and the latest users.
-     * Customers see only their own welcome card — never other
-     * users' data.
+     * Admins and staff see real user and lead stats and the
+     * latest users. Customers see only their own welcome card —
+     * never other users' data or internal leads.
      */
     public function index(): string|RedirectResponse
     {
@@ -38,6 +39,7 @@ class Dashboard extends BaseController
             'title'       => 'Dashboard',
             'user'        => $user,
             'stats'       => $canSeeStats ? $users->dashboardStats() : null,
+            'leadStats'   => $canSeeStats ? (new LeadModel())->dashboardStats() : null,
             'recentUsers' => $canSeeStats ? $users->recentUsers(5) : [],
         ]);
     }
