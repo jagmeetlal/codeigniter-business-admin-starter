@@ -75,7 +75,7 @@ Full step-by-step guide, production checklist and troubleshooting: [docs/SETUP.m
 
 - **Password reset email needs SMTP config** in `.env` (see `.env.example`). Without it, reset links cannot reach users in production. In `development` environment only, the reset link is shown on screen after submitting the forgot-password form for local testing — that never happens in production.
 - **No email verification** on registration and **no login rate-limiting** yet — add both before exposing registration publicly at scale.
-- **MySQL path is configured and documented but has not been live-tested** against a real MySQL server by the author; migrations use portable column types and foreign keys, and all development/testing was done on SQLite. Reports from MySQL users are very welcome.
+- **MySQL path live-tested on MariaDB 10.11** (MySQL-compatible): migrations, seeders, login, dashboard, leads CRM, user management, settings and CSV export verified Dec 2026. Development was done on SQLite; reports from Oracle MySQL users are still very welcome.
 - No lead import, follow-up reminders, or email/SMS sending to leads yet (see What's next).
 - CSV export is capped at 5000 rows; lead search is simple LIKE matching.
 
