@@ -13,6 +13,10 @@
                         <div class="alert alert-danger" role="alert"><?= esc($error) ?></div>
                     <?php endif; ?>
 
+                    <?php if (! empty($success)) : ?>
+                        <div class="alert alert-success" role="alert"><?= esc($success) ?></div>
+                    <?php endif; ?>
+
                     <form method="post" action="<?= site_url('login') ?>" novalidate>
                         <?= csrf_field() ?>
 
@@ -31,9 +35,14 @@
                         <button type="submit" class="btn btn-primary w-100">Sign in</button>
                     </form>
 
+                    <div class="d-flex justify-content-between small mt-3">
+                        <a href="<?= site_url('register') ?>">Create account</a>
+                        <a href="<?= site_url('forgot-password') ?>">Forgot password?</a>
+                    </div>
+
                     <div class="alert alert-warning mt-4 mb-0 small" role="note">
-                        <strong>Demo login:</strong> admin@example.com / admin123<br>
-                        Demo only — change or remove this account before production.
+                        <strong>Demo logins:</strong> admin@example.com / admin123 · staff@example.com / staff123 · customer@example.com / customer123<br>
+                        Demo only — change or remove these accounts before production.
                     </div>
                 </div>
             </div>

@@ -8,7 +8,8 @@ use CodeIgniter\HTTP\RedirectResponse;
 class Dashboard extends BaseController
 {
     /**
-     * Protected dashboard. Redirects to /login when not signed in.
+     * Protected dashboard. The auth route filter requires an
+     * active signed-in user before this runs.
      */
     public function index(): string|RedirectResponse
     {

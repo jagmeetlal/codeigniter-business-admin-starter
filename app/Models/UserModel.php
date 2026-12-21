@@ -25,6 +25,9 @@ class UserModel extends Model
     protected $updatedField  = 'updated_at';
 
     protected $validationRules = [
+        // id rule is required so the {id} placeholder in the email
+        // is_unique rule can be filled on update.
+        'id'            => 'permit_empty|is_natural_no_zero',
         'name'          => 'required|max_length[100]',
         'email'         => 'required|max_length[191]|valid_email|is_unique[users.email,id,{id}]',
         'password_hash' => 'required|max_length[255]',
@@ -40,5 +43,40 @@ class UserModel extends Model
         $user = $this->where('email', strtolower(trim($email)))->first();
 
         return $user ?: null;
+    }
+
+    /**
+     * Count active admins, optionally excluding one user.
+     * Used to protect the last active admin from demotion/deactivation.
+     */
+    public function countActiveAdmins(?int $excludeUserId = null): int
+    {
+        $builder = $this->where('role', 'admin')->where('status', 'active');
+
+        if ($excludeUserId !== null) {
+            $builder->where('id !=', $excludeUserId);
+        }
+
+        return $builder->countAllResults();
+    }
+
+    /**
+     * List users for the admin screen, optionally filtered by a
+     * search term matched against name and email.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function searchUsers(string $search = ''): array
+    {
+        $builder = $this->orderBy('id', 'ASC');
+
+        if ($search !== '') {
+            $builder->groupStart()
+                ->like('name', $search)
+                ->orLike('email', $search)
+                ->groupEnd();
+        }
+
+        return $builder->findAll(100);
     }
 }
