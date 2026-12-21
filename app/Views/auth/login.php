@@ -6,7 +6,7 @@
         <div class="col-12 col-sm-10 col-md-6 col-lg-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4">
-                    <h1 class="h4 mb-1">Business Admin Starter</h1>
+                    <h1 class="h4 mb-1"><?= esc(business_name()) ?></h1>
                     <p class="text-muted mb-4">Sign in to your account</p>
 
                     <?php if (! empty($error)) : ?>

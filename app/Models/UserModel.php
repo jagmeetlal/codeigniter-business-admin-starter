@@ -61,6 +61,40 @@ class UserModel extends Model
     }
 
     /**
+     * Real user counts for the dashboard. Every number comes
+     * straight from the users table — no placeholder stats.
+     *
+     * @return array{total:int, active:int, inactive:int, admins:int, staff:int, customers:int, new_7_days:int, new_30_days:int}
+     */
+    public function dashboardStats(): array
+    {
+        $count = fn (callable $apply): int => $apply($this->db->table($this->table))->countAllResults();
+
+        return [
+            'total'       => $count(static fn ($b) => $b),
+            'active'      => $count(static fn ($b) => $b->where('status', 'active')),
+            'inactive'    => $count(static fn ($b) => $b->where('status', 'inactive')),
+            'admins'      => $count(static fn ($b) => $b->where('role', 'admin')),
+            'staff'       => $count(static fn ($b) => $b->where('role', 'staff')),
+            'customers'   => $count(static fn ($b) => $b->where('role', 'customer')),
+            'new_7_days'  => $count(static fn ($b) => $b->where('created_at >=', date('Y-m-d H:i:s', strtotime('-7 days')))),
+            'new_30_days' => $count(static fn ($b) => $b->where('created_at >=', date('Y-m-d H:i:s', strtotime('-30 days')))),
+        ];
+    }
+
+    /**
+     * Latest registered users for the dashboard.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function recentUsers(int $limit = 5): array
+    {
+        return $this->orderBy('created_at', 'DESC')
+            ->orderBy('id', 'DESC')
+            ->findAll($limit);
+    }
+
+    /**
      * List users for the admin screen, optionally filtered by a
      * search term matched against name and email.
      *

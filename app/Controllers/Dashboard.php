@@ -10,6 +10,10 @@ class Dashboard extends BaseController
     /**
      * Protected dashboard. The auth route filter requires an
      * active signed-in user before this runs.
+     *
+     * Admins and staff see real user stats and the latest users.
+     * Customers see only their own welcome card — never other
+     * users' data.
      */
     public function index(): string|RedirectResponse
     {
@@ -17,8 +21,10 @@ class Dashboard extends BaseController
             return redirect()->to('/login');
         }
 
+        $users = new UserModel();
+
         // Load fresh user data so role/status changes take effect.
-        $user = (new UserModel())->find((int) session()->get('user_id'));
+        $user = $users->find((int) session()->get('user_id'));
 
         if ($user === null || ($user['status'] ?? '') !== 'active') {
             session()->destroy();
@@ -26,9 +32,13 @@ class Dashboard extends BaseController
             return redirect()->to('/login');
         }
 
+        $canSeeStats = in_array($user['role'], ['admin', 'staff'], true);
+
         return view('dashboard/index', [
-            'title' => 'Dashboard',
-            'user'  => $user,
+            'title'       => 'Dashboard',
+            'user'        => $user,
+            'stats'       => $canSeeStats ? $users->dashboardStats() : null,
+            'recentUsers' => $canSeeStats ? $users->recentUsers(5) : [],
         ]);
     }
 }

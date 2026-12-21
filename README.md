@@ -2,7 +2,7 @@
 
 A practical admin-panel starter for small service businesses, built with **PHP, CodeIgniter 4 and MySQL** (SQLite for zero-setup local development).
 
-> **Status: v0.2 in development.** Working now: database schema, demo accounts for each role, registration, login/logout, forgot/reset password, role permissions, admin user management, and a protected dashboard. It is not production-ready yet — see the roadmap below.
+> **Status: v0.3 in development.** Working now: database schema, demo accounts for each role, registration, login/logout, forgot/reset password, role permissions, admin user management, dashboard with real user stats, and business settings stored in the database. It is not production-ready yet — see the roadmap below.
 
 ![Login screen](docs/login.png)
 
@@ -10,11 +10,13 @@ A practical admin-panel starter for small service businesses, built with **PHP, 
 
 ![Admin users screen](docs/users.png)
 
+![Business settings screen](docs/settings.png)
+
 ## Why this exists
 
 Small businesses — immigration consultants, education agents, clinics, local services — keep rebuilding the same admin basics: login, staff roles, a dashboard, and a simple leads CRM. This starter provides those basics cleanly, so a new project starts from working foundations instead of a blank folder.
 
-## What works now (v0.2)
+## What works now (v0.3)
 
 - **Users table** migration — name, unique email, password hash, role (`admin` / `staff` / `customer`), status (`active` / `inactive`), timestamps
 - **Demo accounts seeder** — one demo account per role (admin / staff / customer) so you can test role behaviour immediately after setup
@@ -24,9 +26,11 @@ Small businesses — immigration consultants, education agents, clinics, local s
 - **Forgot / reset password** — random token, only its SHA-256 hash is stored, 1-hour expiry, single use; the forgot-password response never reveals whether an email is registered
 - **Role permissions** — reusable `auth` and `admin` route filters; admin area returns 403 for staff/customers; deactivated users cannot sign in, and deactivation also ends existing sessions on the next protected request
 - **Admin user management** — list with search, create, edit (including optional password reset), activate/deactivate, with guard rails so an admin cannot demote/deactivate themselves or the last active admin
+- **Dashboard stats** — admins and staff see real counts from the users table (total, active, by role, new in last 7/30 days) and the latest 5 users; customers see only their own welcome card, never other users' data
+- **Business settings** — admins edit business name, email, phone, address, timezone and currency; settings are stored in the database and the business name is used in the header, page titles and sign-in pages
 - **Bootstrap 5 UI** — clean, mobile-responsive pages
 
-Not built yet: leads CRM, dashboard stats, settings. Those are roadmap items below, not hidden features.
+Not built yet: leads CRM (arrives in v0.4 — the dashboard shows no lead numbers until then). That is a roadmap item below, not a hidden feature.
 
 > **Password reset email:** reset links are emailed only when email is configured in `.env` (see `.env.example` — production needs real SMTP settings). In `development` environment only, the reset link is also shown on screen after submitting the forgot-password form so the flow can be tested without a mail server. That on-screen link never appears in production.
 
@@ -52,7 +56,7 @@ cp .env.example .env
 # 3. Create the database tables
 php spark migrate
 
-# 4. Seed the demo accounts (admin / staff / customer)
+# 4. Seed the demo accounts (admin / staff / customer) and default business settings
 php spark db:seed DatabaseSeeder
 
 # 5. Run the local server
@@ -84,7 +88,7 @@ Then open http://localhost:8080 — you will be redirected to the login page.
 
 - [x] v0.1 — project skeleton, users schema, login/logout, protected dashboard, demo seed
 - [x] v0.2 — roles & permissions, user management, registration, forgot/reset password
-- [ ] v0.3 — dashboard stats and settings
+- [x] v0.3 — dashboard stats and settings
 - [ ] v0.4 — leads CRM with search and CSV export
 - [ ] v1.0 — demo seed data, setup guide with screenshots, first release
 

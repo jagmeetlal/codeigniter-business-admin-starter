@@ -4,29 +4,88 @@
 <?= view('partials/nav', ['user' => $user]) ?>
 
 <main class="container py-4">
-    <div class="row">
-        <div class="col-12 col-lg-8">
-            <div class="card shadow-sm border-0">
-                <div class="card-body p-4">
-                    <h1 class="h4">Welcome, <?= esc($user['name']) ?></h1>
-                    <p class="text-muted">You are signed in to the dashboard. This is the v0.2 dashboard placeholder — leads CRM and settings arrive in later releases.</p>
+    <h1 class="h4 mb-1">Welcome, <?= esc($user['name']) ?></h1>
+    <p class="text-muted mb-4">
+        <?= esc($user['email']) ?> ·
+        <span class="badge text-bg-primary"><?= esc($user['role']) ?></span>
+        <span class="badge text-bg-success"><?= esc($user['status']) ?></span>
+    </p>
 
-                    <dl class="row mb-0">
-                        <dt class="col-sm-3">Name</dt>
-                        <dd class="col-sm-9"><?= esc($user['name']) ?></dd>
+    <?php if ($stats !== null) : ?>
+        <div class="row g-3 mb-4">
+            <?php
+            $cards = [
+                ['label' => 'Total users', 'value' => $stats['total']],
+                ['label' => 'Active users', 'value' => $stats['active']],
+                ['label' => 'New users (7 days)', 'value' => $stats['new_7_days']],
+                ['label' => 'New users (30 days)', 'value' => $stats['new_30_days']],
+                ['label' => 'Admins', 'value' => $stats['admins']],
+                ['label' => 'Staff', 'value' => $stats['staff']],
+                ['label' => 'Customers', 'value' => $stats['customers']],
+                ['label' => 'Inactive users', 'value' => $stats['inactive']],
+            ];
+            ?>
+            <?php foreach ($cards as $card) : ?>
+                <div class="col-6 col-md-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <div class="text-muted small text-uppercase"><?= esc($card['label']) ?></div>
+                            <div class="fs-3 fw-semibold"><?= esc((string) $card['value']) ?></div>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
 
-                        <dt class="col-sm-3">Email</dt>
-                        <dd class="col-sm-9"><?= esc($user['email']) ?></dd>
-
-                        <dt class="col-sm-3">Role</dt>
-                        <dd class="col-sm-9"><span class="badge text-bg-primary"><?= esc($user['role']) ?></span></dd>
-
-                        <dt class="col-sm-3">Status</dt>
-                        <dd class="col-sm-9"><span class="badge text-bg-success"><?= esc($user['status']) ?></span></dd>
-                    </dl>
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-semibold">Recent users</div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Role</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if ($recentUsers === []) : ?>
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">No users yet.</td>
+                            </tr>
+                        <?php endif; ?>
+                        <?php foreach ($recentUsers as $recentUser) : ?>
+                            <tr>
+                                <td><?= esc($recentUser['name']) ?></td>
+                                <td><?= esc($recentUser['email']) ?></td>
+                                <td><span class="badge text-bg-primary"><?= esc($recentUser['role']) ?></span></td>
+                                <td>
+                                    <span class="badge <?= $recentUser['status'] === 'active' ? 'text-bg-success' : 'text-bg-secondary' ?>">
+                                        <?= esc($recentUser['status']) ?>
+                                    </span>
+                                </td>
+                                <td><?= esc(substr((string) $recentUser['created_at'], 0, 10)) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    <?php else : ?>
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h2 class="h5">Your account</h2>
+                        <p class="text-muted mb-0">
+                            You are signed in as a customer. More customer features arrive in later releases.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    <?php endif; ?>
 </main>
 <?= $this->endSection() ?>

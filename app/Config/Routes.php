@@ -28,4 +28,6 @@ $routes->group('admin', ['filter' => ['auth', 'admin'], 'namespace' => 'App\Cont
     $routes->post('users/(:num)/edit', 'Users::update/$1');
     $routes->post('users/(:num)/deactivate', 'Users::deactivate/$1');
     $routes->post('users/(:num)/activate', 'Users::activate/$1');
+    $routes->get('settings', 'Settings::index');
+    $routes->post('settings', 'Settings::update');
 });
